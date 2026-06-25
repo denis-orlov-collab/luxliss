@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админка мероприятий</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel admin-panel" aria-labelledby="admin-title">
+        <div class="intro">
+          <p class="eyebrow">Admin</p>
+          <h1 id="admin-title">Мероприятия</h1>
+          <p class="lead">Список загружается с API после каждой перезагрузки страницы.</p>
+        </div>
+
+        <div class="admin-stack">
+          <form id="token-form" class="form compact-form">
+            <label>
+              Admin token
+              <input name="token" type="password" autocomplete="current-password" required />
+            </label>
+            <button type="submit">Войти</button>
+          </form>
+
+          <form id="event-form" class="form compact-form hidden">
+            <label>
+              Новое мероприятие
+              <input name="title" autocomplete="off" required maxlength="160" />
+            </label>
+            <label>
+              Код для ссылки / QR
+              <input name="code" autocomplete="off" placeholder="автоматически из названия" maxlength="80" />
+            </label>
+            <label>
+              Папка мероприятия
+              <input name="folderPath" autocomplete="off" placeholder="Google Drive URL или путь папки" maxlength="500" />
+            </label>
+            <label>
+              Файл мероприятия
+              <input name="fileUrl" autocomplete="off" placeholder="URL файла" maxlength="500" />
+            </label>
+            <label>
+              Название файла
+              <input name="fileName" autocomplete="off" maxlength="160" />
+            </label>
+            <button type="submit">Добавить</button>
+          </form>
+
+          <div class="toolbar hidden" id="admin-toolbar">
+            <button type="button" id="refresh-button">Обновить</button>
+            <button type="button" id="logout-button" class="secondary-button">Выйти</button>
+          </div>
+
+          <ul id="events-list" class="events-list"></ul>
+          <p id="admin-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

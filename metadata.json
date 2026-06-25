@@ -1,6 +1,0 @@
-{
-  "name": "Blogger Contacts Collector",
-  "description": "An application to collect blogger and manager contact details via QR code, saving them securely to a dashboard and syncing with Google Sheets.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

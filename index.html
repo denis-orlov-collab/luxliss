@@ -1,13 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сбор контактов</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="shell">
+      <section class="panel" aria-labelledby="title">
+        <div class="intro">
+          <p class="eyebrow">Contact Collector</p>
+          <h1 id="title">Сбор контактов</h1>
+          <p class="lead">Форма отправляет заявки в JSON API и готова к интеграции с внешним webhook.</p>
+        </div>
+
+        <form id="contact-form" class="form">
+          <label>
+            Мероприятие
+            <input name="event" autocomplete="off" required maxlength="160" />
+          </label>
+          <input type="hidden" name="eventCode" />
+
+          <label>
+            Имя
+            <input name="name" autocomplete="name" required minlength="2" maxlength="80" />
+          </label>
+
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required maxlength="120" />
+          </label>
+
+          <label>
+            Телефон
+            <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
+          </label>
+
+          <label>
+            Сообщение
+            <textarea name="message" rows="4" maxlength="1000"></textarea>
+          </label>
+
+          <input type="hidden" name="source" value="website" />
+
+          <button type="submit">Отправить заявку</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
   </body>
 </html>
-
