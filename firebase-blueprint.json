@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "contactSubmission": {
+      "title": "Contact Submission",
+      "description": "Blogger and manager contact details submitted via QR code",
+      "type": "object",
+      "properties": {
+        "bloggerName": {
+          "type": "string",
+          "description": "Blogger's full name or social handle"
+        },
+        "bloggerPhone": {
+          "type": "string",
+          "description": "Blogger's phone number"
+        },
+        "managerName": {
+          "type": "string",
+          "description": "Blogger's manager name (optional)"
+        },
+        "managerPhone": {
+          "type": "string",
+          "description": "Blogger's manager phone number (optional)"
+        },
+        "eventCode": {
+          "type": "string",
+          "description": "Unique code of the associated event (optional)"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the contact details were submitted"
+        }
+      },
+      "required": ["bloggerName", "bloggerPhone", "submittedAt"]
+    },
+    "event": {
+      "title": "Event",
+      "description": "Event detail managed by Admin",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the event"
+        },
+        "city": {
+          "type": "string",
+          "description": "City where event is hosted"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Start date of the event"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date",
+          "description": "End date of the event"
+        },
+        "eventCode": {
+          "type": "string",
+          "description": "Unique alphanumeric code of the event"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "city", "startDate", "endDate", "eventCode"]
+    }
+  },
+  "firestore": {
+    "contacts/{contactId}": {
+      "schema": "contactSubmission",
+      "description": "Collection of blogger contact submissions"
+    },
+    "events/{eventId}": {
+      "schema": "event",
+      "description": "Collection of events managed by admin"
+    }
+  }
+}
